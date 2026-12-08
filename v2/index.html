@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#013025">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Lernpodcast Psychosoziale Behandlungsverfahren mit Folien (Ergo 24).">
+<title>Psychosoziale Behandlungsverfahren – Podcast mit Folien</title>
+<link rel="icon" href="thumbs/thumb-01.jpg" type="image/jpeg">
+<style>
+:root{
+  --bg:#f4efe6;
+  --ink:#13221c;
+  --green:#013025;
+  --green-2:#1a4a3c;
+  --accent:#2f6f56;
+  --cream:#fffaf2;
+  --line:#d9d0c1;
+  --muted:#5c6b64;
+  --lea:#6b3a5a;
+  --jonas:#1f4e6b;
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --safe-t:env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.4}
+body{min-height:100dvh;padding-bottom:var(--safe-b)}
+.wrap{max-width:980px;margin:0 auto;padding:10px 12px 28px;padding-top:calc(10px + var(--safe-t))}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 10px}
+header h1{font-size:1.05rem;margin:0;color:var(--green);letter-spacing:.01em}
+header p{margin:0;font-size:.8rem;color:var(--muted)}
+.stage{background:#01231c;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 8px 28px rgba(1,48,37,.18)}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#01231c}
+.caption{display:flex;gap:10px;align-items:flex-start;background:var(--green);color:#f4efe6;
+  padding:10px 12px;min-height:3.2rem;font-size:.95rem}
+.caption.hidden{display:none}
+.who{flex:0 0 auto;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--accent);color:#fff;border-radius:999px;padding:4px 9px;margin-top:1px}
+.who.jonas{background:var(--jonas)}
+.who.lea{background:var(--lea)}
+.caption .txt{flex:1;opacity:.96}
+.controls{background:var(--cream);border:1px solid var(--line);border-top:0;
+  border-radius:0 0 16px 16px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button.icon{appearance:none;border:0;background:var(--green);color:#fff;border-radius:999px;
+  min-width:52px;height:52px;padding:0 10px;font-size:1rem;font-weight:700;cursor:pointer;display:grid;place-items:center}
+button.icon#play{width:68px;height:68px;font-size:1.35rem;margin:0 2px}
+button.icon:active{transform:scale(.97)}
+button.ghost{background:var(--green-2);width:auto;padding:0 12px;height:44px;font-size:.85rem;border-radius:10px;font-weight:600}
+.time{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);min-width:7.6rem;text-align:center;flex:1}
+.seek-wrap{position:relative;flex:1;min-width:100%;height:32px;display:flex;align-items:center}
+.marks{position:absolute;inset:0 0 0 0;pointer-events:none}
+.marks i{position:absolute;top:12px;width:2px;height:8px;background:#013025;opacity:.45;border-radius:1px}
+input[type=range]{width:100%;accent-color:var(--accent);height:32px;margin:0;position:relative;z-index:1;background:transparent}
+.speed{display:flex;gap:6px;flex:1}
+.speed button,.tog{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:10px;padding:10px 12px;font-size:.9rem;cursor:pointer;min-height:44px;font-weight:600}
+.speed button.on,.tog.on{background:var(--green);color:#fff;border-color:var(--green)}
+.resume{display:none;background:#e8f0ea;border:1px solid #c9ddd2;color:var(--green);
+  border-radius:10px;padding:10px 12px;font-size:.9rem;align-items:center;justify-content:space-between;gap:8px}
+.resume.show{display:flex}
+.resume button{appearance:none;border:0;background:var(--green);color:#fff;border-radius:8px;padding:10px 12px;cursor:pointer;min-height:44px;font-weight:600}
+h2{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px}
+.chapters{display:flex;flex-direction:column;gap:6px}
+.chapters button{appearance:none;width:100%;text-align:left;border:1px solid var(--line);background:var(--cream);
+  border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:.95rem;min-height:48px;align-items:center}
+.chapters button.on{border-color:var(--accent);background:#e7f0ea;font-weight:600}
+.chapters .t{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.82rem;flex:0 0 auto}
+.strip-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:2px 0 8px;margin:0 -12px;padding-left:12px;padding-right:12px}
+.thumbs{display:flex;gap:8px;width:max-content}
+.thumbs button{appearance:none;border:2px solid transparent;background:transparent;padding:0;cursor:pointer;border-radius:10px;overflow:hidden;text-align:left;width:148px;scroll-snap-align:start;flex:0 0 auto}
+.thumbs button.on{border-color:var(--accent)}
+.thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#01231c}
+.thumbs span{display:block;font-size:.68rem;color:var(--muted);padding:4px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{margin-top:22px;font-size:.75rem;color:var(--muted)}
+@media (min-width:800px){
+  header h1{font-size:1.25rem}
+  .caption{font-size:1rem;padding:12px 16px}
+  button.icon{min-width:48px;height:48px}
+  button.icon#play{width:60px;height:60px}
+  .thumbs button{width:168px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Psychosoziale Behandlungsverfahren</h1>
+      <p>Lernvideo v2 mit Dozentin Lea · Ergo 24 · Klausur Frau Hentze · <a href="../" style="color:inherit">neue Version (v3)</a> · <a href="../v1/" style="color:inherit">ältere Version (v1)</a></p>
+    </div>
+  </header>
+  <div class="stage">
+    <img id="slide" alt="Aktuelle Folie" width="1280" height="720">
+  </div>
+  <div class="controls" style="border-radius:0;padding:0;border:0">
+    <div class="caption" id="captionBar">
+      <span class="who lea" id="who">Lea</span>
+      <span class="txt" id="cap">Bereit zum Starten.</span>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="resume" id="resume">
+      <span id="resumeTxt"></span>
+      <span>
+        <button type="button" id="resumeYes">Weiterhören</button>
+        <button type="button" id="resumeNo" style="background:#6b7a74">Von vorn</button>
+      </span>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button type="button" class="icon" id="back" title="15 Sekunden zurück" aria-label="15 Sekunden zurück">−15</button>
+      <button type="button" class="icon" id="play" title="Abspielen" aria-label="Abspielen oder Pause">▶</button>
+      <button type="button" class="icon" id="fwd" title="15 Sekunden vor" aria-label="15 Sekunden vor">+15</button>
+    </div>
+    <div class="row">
+      <span class="time" id="time">0:00 / 23:33</span>
+      <div class="speed" id="speeds">
+        <button type="button" data-r="1" class="on">1×</button>
+        <button type="button" data-r="1.25">1,25×</button>
+        <button type="button" data-r="1.5">1,5×</button>
+      </div>
+      <button type="button" class="tog on" id="capToggle" aria-pressed="true">Text</button>
+    </div>
+    <div class="seek-wrap">
+      <div class="marks" id="marks"></div>
+      <input type="range" id="seek" min="0" max="1412.9" step="0.1" value="0" aria-label="Position">
+    </div>
+  </div>
+  <h2>Kapitel</h2>
+  <div class="chapters" id="chapters"></div>
+  <h2>Folien</h2>
+  <div class="strip-wrap" id="stripWrap">
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+  <footer>Inhalt nur aus dem Lernzettel. Folien wechseln automatisch mit dem Podcast. Die Seite ist nur über den Link gedacht, bitte nicht öffentlich teilen.</footer>
+  <audio id="audio" preload="metadata" playsinline src="audio/podcast.mp3"></audio>
+</div>
+<script>
+const DATA = {"duration": 923.155, "cues": [{"t": 0.0, "slide": 1, "label": "Psychosoziale Behandlungsverfahren"}, {"t": 16.221, "slide": 2, "label": "Was in der Klausur passiert"}, {"t": 36.51, "slide": 3, "label": "Haupt- und Zusatzsymptome"}, {"t": 73.943, "slide": 4, "label": "Leitsymptome laut Hentze · Suizidalität"}, {"t": 95.079, "slide": 5, "label": "Erscheinungsformen (Hentze)"}, {"t": 120.525, "slide": 6, "label": "Typische Hinweise im Falltext"}, {"t": 137.539, "slide": 7, "label": "Depression – das Wichtigste"}, {"t": 153.955, "slide": 8, "label": "Definition · Positiv- und Negativsymptome"}, {"t": 188.805, "slide": 9, "label": "Die Symptomgruppen im Detail"}, {"t": 218.877, "slide": 10, "label": "Schneider: Symptome 1. Ranges"}, {"t": 254.344, "slide": 11, "label": "Schizophrenie – das Wichtigste"}, {"t": 269.004, "slide": 12, "label": "Depression oder Schizophrenie?"}, {"t": 303.933, "slide": 13, "label": "Die drei typischen Fallen"}, {"t": 335.159, "slide": 14, "label": "Deine Prüffrage"}, {"t": 351.587, "slide": 15, "label": "Grundhaltung bei beiden"}, {"t": 368.032, "slide": 16, "label": "Kommunikation bei Depression"}, {"t": 400.999, "slide": 17, "label": "Kommunikation bei Schizophrenie"}, {"t": 429.131, "slide": 18, "label": "Kommunikation – das Wichtigste"}, {"t": 446.301, "slide": 19, "label": "Die drei Methoden"}, {"t": 479.145, "slide": 20, "label": "Vorgehen in Phasen"}, {"t": 506.724, "slide": 21, "label": "Ziele · Methode · Angebote · Assessments"}, {"t": 537.753, "slide": 22, "label": "Ziele · Vorgehen · Angebote · Assessments"}, {"t": 569.137, "slide": 23, "label": "Ergo-Umgang – das Wichtigste"}, {"t": 583.571, "slide": 24, "label": "Befunderhebung und Dokumentation"}, {"t": 604.583, "slide": 25, "label": "Befundauswertung – feste Reihenfolge"}, {"t": 620.907, "slide": 26, "label": "So beantwortest du ein Fallbeispiel"}, {"t": 647.293, "slide": 27, "label": "Frau S., 52 Jahre"}, {"t": 691.99, "slide": 28, "label": "Depressive Episode (F32)"}, {"t": 735.662, "slide": 29, "label": "Frau S.: Kommunikation und Ergo"}, {"t": 774.516, "slide": 30, "label": "Herr M., 31 Jahre"}, {"t": 812.568, "slide": 31, "label": "Schizophrenie mit Negativsymptomatik (F20.5)"}, {"t": 853.997, "slide": 32, "label": "Herr M.: Kommunikation und Ergo"}, {"t": 891.506, "slide": 33, "label": "Dein Spickzettel"}], "chapters": [{"id": "Start", "title": "Einstieg", "t": 0.6}, {"id": "Kap. 1", "title": "Depression", "t": 36.51}, {"id": "Kap. 2", "title": "Schizophrenie", "t": 153.955}, {"id": "Kap. 3", "title": "Depression oder Schizophrenie?", "t": 269.004}, {"id": "Kap. 4", "title": "Kommunikation", "t": 351.587}, {"id": "Kap. 5", "title": "Teil 2 · Ergotherapeutischer Umgang", "t": 446.301}, {"id": "Kap. 6", "title": "Befund – kurz", "t": 583.571}, {"id": "Kap. 7", "title": "Zwei Fälle Schritt für Schritt", "t": 620.907}, {"id": "Ende", "title": "Spickzettel", "t": 891.506}], "captions": [{"t": 0.6, "end": 15.471, "speaker": "Lea", "text": "Hallo Mike, ich bin Lea, heute deine Dozentin für psychosoziale Behandlungsverfahren. Wir machen es kurz und klausurnah, nur das, was du bei Frau Hentze wirklich brauchst. Was im Lernzettel als Ergänzung markiert ist, also Lehrbuchwissen, sage ich dazu."}, {"t": 16.221, "end": 17.34, "speaker": "Lea", "text": "Was passiert in der Klausur?"}, {"t": 18.94, "end": 35.11, "speaker": "Lea", "text": "Du bekommst ein Fallbeispiel. In Teil a erkennst du an den Symptomen, ob es Depression oder Schizophrenie ist, und begründest das. Teil b ist die Kommunikation, Teil c der ergotherapeutische Umgang. Genau so ist dieses Video aufgebaut, und am Ende rechnen wir zwei Fälle zusammen durch."}, {"t": 36.51, "end": 73.193, "speaker": "Lea", "text": "Kapitel eins, die Depression, im ICD zehn F zweiunddreißig, oder F dreiunddreißig für die wiederkehrende Form. Klausurrelevant sind die drei Hauptsymptome, im Lernzettel als Ergänzung markiert: gedrückte Stimmung, Interessenverlust und Freudlosigkeit, und Antriebsminderung. Eselsbrücke: Stimmung, Freude, Antrieb, alle drei sind unten. Dazu kommen sieben Zusatzsymptome, die siehst du auf der Folie. Für den Schweregrad zählst du: leicht sind zwei Haupt- plus zwei Zusatzsymptome, mittel zwei plus drei bis vier, schwer drei plus mindestens vier. Und das mindestens zwei Wochen lang."}, {"t": 73.943, "end": 89.012, "speaker": "Lea", "text": "Bei Frau Hentze heißen die Leitsymptome: gedrückte Stimmung bis zur Versteinerung, gehemmter Antrieb, die Person kann sich zu nichts aufraffen, die Denkhemmung, also Einfallsarmut, und Schlafstörungen. Und jetzt: Wie viele Depressive haben Suizidgedanken?"}, {"t": 90.612, "end": 94.329, "speaker": "Lea", "text": "Sechzig bis achtzig Prozent. Deshalb sprichst du Suizidalität immer an."}, {"t": 95.079, "end": 119.775, "speaker": "Lea", "text": "Vier Erscheinungsformen solltest du erkennen. Agitiert: Angst, Unruhe, lautes Jammern, rastlose Bewegungen, Anklammern, immer dieselben Fragen. Larviert, also maskiert: Die Beschwerden werden als körperliche Symptome dargestellt. Psychotisch-wahnhaft: Depression mit Wahn. Und pharmakogen: nach der floriden Phase einer Schizophrenie unter Neuroleptika. Die letzten beiden sind typische Fallen."}, {"t": 120.525, "end": 122.693, "speaker": "Lea", "text": "Woran erkennst du eine Depression im Falltext?"}, {"t": 124.293, "end": 136.789, "speaker": "Lea", "text": "An Sätzen wie: Ich kann mich zu nichts aufraffen. Nichts macht mir mehr Freude. Ich bin nichts wert. Dazu Früherwachen, Gewichtsverlust, Rückzug und ein Auslöser. Und es fehlen Ich-Störungen, Stimmen und zerfahrene Sprache."}, {"t": 137.539, "end": 152.555, "speaker": "Lea", "text": "Kurz zusammengefasst: Stimmung, Interesse und Antrieb sind unten, mindestens zwei Wochen lang. Bei Frau Hentze kommt die Denkhemmung dazu. Suizidalität sprichst du immer an. Und es gibt keine Stimmen, keine Ich-Störungen, keine zerfahrene Sprache."}, {"t": 153.955, "end": 171.307, "speaker": "Lea", "text": "Kapitel zwei, die Schizophrenie: eine tiefgreifende Störung der psychischen Funktionen mit zeitweiligem Realitätsverlust, im ICD zehn F zwanzig. Im Fall meist F zwanzig Punkt null, die paranoide Form, mit mehr Positiv- als Negativsymptomen. Was heißt positiv und negativ?"}, {"t": 172.907, "end": 188.055, "speaker": "Lea", "text": "Positiv: Etwas kommt hinzu, also Halluzinationen, Wahn, Ich-Störungen und Denkstörungen. Negativ: Etwas fehlt, also Antrieb, Interesse, Affekt und Sprache. Und merk dir schon jetzt: Negativsymptome sehen aus wie eine Depression."}, {"t": 188.805, "end": 218.127, "speaker": "Lea", "text": "Die Positivsymptome musst du im Fall wiedererkennen. Ich-Störungen: Gedanken werden eingegeben, entzogen oder ausgebreitet, oder die Person fühlt sich von außen gesteuert. Halluzinationen: meist Stimmen, die miteinander reden, kommentieren oder befehlen. Wahn: objektiv falsch, aber mit subjektiver Gewissheit und unkorrigierbar. Und formale Denkstörungen: zerfahrenes Denken, Gedankenabreißen und Neologismen, also neu erfundene Wörter."}, {"t": 218.877, "end": 253.594, "speaker": "Lea", "text": "Eines der wichtigsten Werkzeuge: die Symptome ersten Ranges nach Schneider. Dialogische und kommentierende Stimmen, Gedankenlautwerden, leibliche Beeinflussungserlebnisse, Gedankeneingebung, Gedankenentzug und Gedankenausbreitung, und Wahnwahrnehmung. Eselsbrücke: Stimmen, Gedanken, Körper, Wahn. Die Regel: Schon ein Symptom ersten Ranges ist ein starker Hinweis auf Schizophrenie. Im Falltext klingt das so: Die Stimmen sagen mir. Die Nachbarn verfolgen mich."}, {"t": 254.344, "end": 267.604, "speaker": "Lea", "text": "Kurz zusammengefasst: Schizophrenie heißt Realitätsverlust. Positivsymptome kommen hinzu, Negativsymptome fehlen. Ein Symptom ersten Ranges ist ein starker Hinweis. Typisch sind fehlende Krankheitseinsicht und ein junger Erwachsener."}, {"t": 269.004, "end": 303.183, "speaker": "Lea", "text": "Kapitel drei, das Herzstück der Klausur. Bei der Depression sind Stimmung, Interesse und Antrieb unten, der Realitätsbezug bleibt erhalten, außer bei der wahnhaften Form. Bei der Schizophrenie geht die Realität zeitweise verloren. Beim Denken hörst du genau hin: verlangsamt, aber geordnet, das ist Denkhemmung, also Depression. Zerfahren, mit Neologismen, das ist Schizophrenie. Ein depressiver Wahn dreht sich um Schuld oder Verarmung, er passt zur Stimmung, das ist Ergänzung. Und die Krankheitseinsicht ist bei der Depression meist da und fehlt bei der Schizophrenie häufig."}, {"t": 303.933, "end": 312.154, "speaker": "Lea", "text": "Jetzt die typischen Fallen. Falle eins: Antriebslosigkeit, Rückzug und Affektverflachung sehen aus wie eine Depression. Was machst du dann?"}, {"t": 313.754, "end": 334.409, "speaker": "Lea", "text": "Du suchst nach einer vorausgegangenen psychotischen Phase. Gibt es die, sind es Negativsymptome. Falle zwei: die postschizophrene und die pharmakogene Depression, beide treten nach einer Schizophrenie auf. Falle drei: die wahnhafte Depression. Der Wahn passt zur Stimmung, also Schuld oder Verarmung, und Symptome ersten Ranges fehlen."}, {"t": 335.159, "end": 350.187, "speaker": "Lea", "text": "Merke dir für jeden Fall eine Prüffrage. Gibt es Symptome ersten Ranges, Ich-Störungen oder formale Denkstörungen? Dann Schizophrenie. Stehen gedrückte Stimmung, Interessen- und Antriebsverlust, Schuld und Hoffnungslosigkeit im Vordergrund? Dann Depression."}, {"t": 351.587, "end": 367.282, "speaker": "Lea", "text": "Kapitel vier, Kommunikation. Die Grundhaltung ist bei beiden gleich: klientenzentriert, mit Wertschätzung, Empathie und Echtheit. Du bist kongruent, hörst aktiv zu, und der Klient benennt seine eigenen Stärken. Das ist dein erster Absatz in Teil b."}, {"t": 368.032, "end": 384.995, "speaker": "Lea", "text": "Bei der Depression: Stärken benennen lassen, Empathie zeigen, kein Zeitdruck, der Klient bestimmt das Tempo. Trotzdem strukturierst du die Zeit mit konkreten Zielen. In der Einstiegsphase bist du aktiv und bestimmt und gibst stellvertretende Hoffnung. Was solltest du auf keinen Fall tun?"}, {"t": 386.595, "end": 400.249, "speaker": "Lea", "text": "Drängen, die Symptome aufzugeben, denn sie dienen seinem Schutz. Empathie, die die Hilflosigkeit bestätigt, so wie: Sie Armer. Und überfordern. Suizidalität sprichst du direkt und ruhig an, ohne Kopf-hoch-Floskeln, das ist Ergänzung."}, {"t": 400.999, "end": 417.634, "speaker": "Lea", "text": "Bei der Schizophrenie: kurze, einfache, eindeutige Sätze. Ruhig, reizarm, kongruent, mit Struktur und Transparenz, und Nähe und Distanz beachten. Keine Ironie, keine Überstimulation. Typische Klausurfrage: Was machst du, wenn der Klient von seinem Wahn erzählt?"}, {"t": 419.234, "end": 428.381, "speaker": "Lea", "text": "Nicht bestätigen und nicht widerlegen. Du sprichst das Gefühl an: Ich sehe es anders, aber ich merke, dass es Ihnen Angst macht. Das ist als Ergänzung markiert."}, {"t": 429.131, "end": 444.701, "speaker": "Lea", "text": "Kurz zusammengefasst: Die Haltung ist bei beiden gleich. Bei Depression kein Zeitdruck, stellvertretende Hoffnung, Suizidalität ansprechen. Bei Schizophrenie kurz und klar, und den Wahn weder bestätigen noch widerlegen. Damit ist Teil eins geschafft. Mach gern eine kurze Pause."}, {"t": 446.301, "end": 478.395, "speaker": "Lea", "text": "Willkommen zu Teil zwei, dem ergotherapeutischen Umgang. Zuerst die drei Methoden, Eselsbrücke KAI. K, kompetenzzentriert: Tätigkeiten mit passendem Schwierigkeitsgrad geben Rückmeldung über die eigenen Fähigkeiten und stärken das Ich. A, ausdruckszentriert: emotional und personennah, Gefühle ausdrücken, zum Beispiel mit gestalterischen Medien. I, interaktionell: Gruppen- und Projektarbeit, die Therapeutin beobachtet, Ziel sind Selbstständigkeit und soziale Fertigkeiten."}, {"t": 479.145, "end": 498.395, "speaker": "Lea", "text": "Bei der Depression gehst du in Phasen vor. Akut darf der Klient regredieren. Im Einstieg bist du aktiv und gibst Struktur und stellvertretende Hoffnung. In der Therapiephase aktivierst du, verstärkst nicht depressives Verhalten positiv und lobst realistisch. Zur Entlassung geht der Blick nach außen. Warum vereinbarst du Ziele so strukturiert?"}, {"t": 499.995, "end": 505.974, "speaker": "Lea", "text": "Weil Depressive dazu neigen, sich zu überfordern. Und du beziehst einen Krisenpartner ein, etwa den Ehepartner."}, {"t": 506.724, "end": 537.003, "speaker": "Lea", "text": "Die Ziele bei Depression: Stabilisation, Tagesstruktur, Antrieb, Selbstwert, frühere Interessen und soziale Reintegration. Du steigst kompetenzzentriert ein, für Erfolgserlebnisse, und arbeitest später interaktionell in der Kleingruppe. Angebote, als Ergänzung: ein gemeinsamer Tagesstrukturplan, eine handwerkliche Tätigkeit mit sicherem Ergebnis oder ein früheres Hobby wie Gartenarbeit. Assessments: C O P M, Interessencheckliste und L F P."}, {"t": 537.753, "end": 568.387, "speaker": "Lea", "text": "Bei der Schizophrenie geht es um Stabilisation, Tagesstruktur, Konzentration, soziale Fertigkeiten und eine selbständige Lebensführung. Akut arbeitest du reizarm, kurz und einfach, das ist Ergänzung. Danach schaffst du Strukturen und arbeitest kompetenzzentriert, mit Hirnleistungstraining und Training sozialer Fertigkeiten. Angebote, als Ergänzung: Wochenplan, Kochtraining, Rollenspiel. Assessments: der Blaser-Csontos-Erfassungsbogen, das A C I S und das L F P."}, {"t": 569.137, "end": 582.171, "speaker": "Lea", "text": "Kurz zusammengefasst: Methoden nach KAI. Depression in Phasen mit strukturierten Zielen. Bei Schizophrenie zuerst Strukturen, kompetenzzentriert arbeiten. Und für jede Erkrankung zwei bis drei passende Assessments."}, {"t": 583.571, "end": 603.833, "speaker": "Lea", "text": "Kapitel sechs, kurz der Befund. Du erhebst ihn durch Beobachtung, Interviews, Befragung der Angehörigen, also Fremdanamnese, und Assessments. Der Grundgedanke: Der Klient benennt seine Stärken. Schwächen thematisierst du nicht zuerst, aber du nimmst sie wahr und dokumentierst sie. Was zur Dokumentation gehört, siehst du auf der Folie."}, {"t": 604.583, "end": 608.151, "speaker": "Lea", "text": "Die Befundauswertung hat eine feste Reihenfolge. Was kommt immer zuerst?"}, {"t": 609.751, "end": 619.507, "speaker": "Lea", "text": "Die Ressourcen. Dann Defizite, Interpretation, die Ziele des Klienten, Ansatzpunkte der Ergotherapie, realistische Ziele und weitere Maßnahmen, etwa eine Selbsthilfegruppe."}, {"t": 620.907, "end": 646.543, "speaker": "Lea", "text": "Kapitel sieben, das Schema. Erstens Symptome markieren. Zweitens zuordnen und die Fallen prüfen. Drittens, Teil a: Es handelt sich um, weil, mit drei bis fünf Textbelegen. Viertens, Teil b: Haltung plus Dos und Don'ts. Fünftens, Teil c: Befund mit Ressourcen zuerst, Assessment, Ziele, Methode, Angebote, Evaluation. Jetzt probieren wir das zusammen aus."}, {"t": 647.293, "end": 688.79, "speaker": "Lea", "text": "Fall eins, ein typischer Fall. Frau S., zweiundfünfzig, Bürokauffrau, verheiratet. Seit acht Wochen fühlt sie sich wie gelähmt und leer. Sie liegt morgens lange im Bett, obwohl sie schon um vier Uhr aufwacht. Garten und Freundinnen interessieren sie nicht mehr. Sie kann sich kaum konzentrieren und nicht entscheiden, was sie kochen soll. Sie sagt: Ich bin eine schlechte Mutter und Ehefrau, es wird nie wieder besser. Fünf Kilo abgenommen, und manchmal denkt sie, dass alles keinen Sinn mehr hat. Ihr Mann sagt, sie ziehe sich zurück und weine häufig. Vor einem halben Jahr wurde ihre Stelle gestrichen. Halt kurz an und überleg: Welche Erkrankung ist das, und woran erkennst du sie?"}, {"t": 691.99, "end": 717.262, "speaker": "Lea", "text": "Lass uns laut denken. Stimmung gedrückt? Ja, wie gelähmt und leer. Interessenverlust? Ja, Garten und Freundinnen. Antriebsminderung? Ja, sie liegt lange im Bett. Alle drei Hauptsymptome. Dazu Konzentrationsstörung, Schuld, Hoffnungslosigkeit, Suizidgedanken, Früherwachen und Gewichtsverlust, seit acht Wochen. Gibt es Stimmen, Wahn oder Ich-Störungen?"}, {"t": 718.862, "end": 734.912, "speaker": "Lea", "text": "Nein, also keine Schizophrenie. Dein Antwortsatz: Es handelt sich um eine depressive Episode, F zweiunddreißig, eher mittel bis schwer, das ist Ergänzung, weil gedrückte Stimmung, Interessenverlust, Antriebsminderung, Schuldgefühle und Suizidgedanken beschrieben werden."}, {"t": 735.662, "end": 773.766, "speaker": "Lea", "text": "Teil b: Wertschätzung und Empathie, aber ohne die Hilflosigkeit zu bestätigen. Kein Zeitdruck, Stärken benennen lassen, etwa den Garten. Ihre Suizidgedanken sprichst du direkt und ruhig an und gibst sie ans Team, das ist Ergänzung. Der Ehemann wird Krisenpartner. Teil c: Ressourcen zuerst, also Ehemann, Garten, Berufserfahrung, dann Defizite wie Antrieb und Tagesstruktur. Assessments: C O P M, Interessencheckliste, L F P. Du steigst kompetenzzentriert ein, etwa mit Kräuter umtopfen und einem Tagesstrukturplan, verstärkst positiv, und zur Entlassung geht es interaktionell in ein Hochbeet-Projekt."}, {"t": 774.516, "end": 809.368, "speaker": "Lea", "text": "Jetzt ein kniffliger Fall, im Lernzettel ist das Fall drei. Herr M., einunddreißig. Vor zwei Jahren war er wegen einer akuten schizophrenen Episode mit Stimmenhören und Verfolgungswahn in stationärer Behandlung, seitdem nimmt er Medikamente. Aktuell keine Stimmen, keine Verfolgungsideen. Er liegt im Bett oder sitzt vor dem Fernseher, beginnt nichts von sich aus und hat Fußball und Gitarre aufgegeben. Kaum Mimik, er spricht wenig und leise. Er wirkt weder traurig noch verzweifelt und äußert keine Schuldgefühle. Seine Mutter macht seinen Haushalt. Halt kurz an: Ist das eine Depression?"}, {"t": 812.568, "end": 817.333, "speaker": "Lea", "text": "Auf den ersten Blick sieht das nach Depression aus. Genau das ist die Falle. Was suchst du jetzt?"}, {"t": 818.933, "end": 853.247, "speaker": "Lea", "text": "Eine vorausgegangene psychotische Phase. Und die steht im Fall: Stimmen und Verfolgungswahn vor zwei Jahren. Er beginnt nichts von sich aus, das ist eine Antriebsstörung. Hobbys aufgegeben, Interessenverlust. Kaum Mimik, Affektverflachung. Wenig und leise sprechen, Sprachverarmung. Und gegen eine Depression spricht: Er wirkt nicht traurig und hat keine Schuldgefühle. Merke: Negativsymptome heißt, etwas fehlt. Dein Antwortsatz: Schizophrenie mit Negativsymptomatik, also ein schizophrenes Residuum, F zwanzig Punkt fünf, keine Depression."}, {"t": 853.997, "end": 890.106, "speaker": "Lea", "text": "Teil b: ruhig und geduldig, kurze, konkrete Sätze, und lass ihm Zeit zum Antworten. Kein Drängen, kleine Schritte. Sprich wertschätzend seine früheren Interessen an, etwa die Gitarre, und bezieh die Mutter ein. Teil c: Ressourcen zuerst, also seine Hobbys und die Mutter. Dann Defizite wie Antrieb, Tagesstruktur und Kontakte. Assessments: Interessencheckliste, Blaser Csontos und L F P. Du schaffst Strukturen und arbeitest kompetenzzentriert, etwa Gitarre in kurzen Einheiten, später interaktionell in einer Musik- oder Fußballgruppe, mit positiver Verstärkung."}, {"t": 891.506, "end": 922.155, "speaker": "Lea", "text": "Zum Schluss dein Spickzettel. Teil a: Symptome markieren, Prüffrage stellen, drei bis fünf Textbelege. Ein Symptom ersten Ranges spricht stark für Schizophrenie, Antriebslosigkeit nach einer psychotischen Phase für Negativsymptome. Teil b: erst die Haltung, dann Dos und Don'ts. Teil c: Ressourcen zuerst, dann Assessment, Ziele, KAI, Angebote und Evaluation. Die übrigen Fälle und die Kurzfragen übst du im Lernzettel genauso. Du schaffst das. Viel Erfolg bei Frau Hentze!"}]};
+const STORE = 'ergo24-psybv-web-v2';
+const N_SLIDES = DATA.cues.length;
+
+const audio = document.getElementById('audio');
+const slideEl = document.getElementById('slide');
+const whoEl = document.getElementById('who');
+const capEl = document.getElementById('cap');
+const captionBar = document.getElementById('captionBar');
+const playBtn = document.getElementById('play');
+const seek = document.getElementById('seek');
+const timeEl = document.getElementById('time');
+const marks = document.getElementById('marks');
+const chBox = document.getElementById('chapters');
+const thBox = document.getElementById('thumbs');
+const stripWrap = document.getElementById('stripWrap');
+const resume = document.getElementById('resume');
+const resumeTxt = document.getElementById('resumeTxt');
+const capToggle = document.getElementById('capToggle');
+
+seek.max = DATA.duration;
+
+function pad2(n){ return String(n).padStart(2,'0'); }
+function slideUrl(n){ return 'slides/slide-' + pad2(n) + '.jpg'; }
+function thumbUrl(n){ return 'thumbs/thumb-' + pad2(n) + '.jpg'; }
+function fmt(s){
+  s = Math.max(0, Math.floor(s||0));
+  return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+}
+function lastAt(list, t){
+  let hit = list[0], i;
+  for (i=0;i<list.length;i++){ if (list[i].t <= t+0.04) hit = list[i]; else break; }
+  return hit;
+}
+function captionAt(t){
+  for (const c of DATA.captions){ if (t >= c.t && t < c.end) return c; }
+  return lastAt(DATA.captions, t);
+}
+function parseStartTime(){
+  const q = new URLSearchParams(location.search).get('t');
+  const h = (location.hash||'').replace(/^#/, '');
+  const raw = q || (h.startsWith('t=') ? h.slice(2) : '');
+  if (!raw) return null;
+  if (/^\d+:\d+(\.\d+)?$/.test(raw)){
+    const [m,s] = raw.split(':');
+    return parseInt(m,10)*60 + parseFloat(s);
+  }
+  const n = parseFloat(raw);
+  return isFinite(n) ? n : null;
+}
+
+const preloaded = Object.create(null);
+function preload(n){
+  if (n<1 || n>N_SLIDES || preloaded[n]) return;
+  const img = new Image();
+  img.src = slideUrl(n);
+  preloaded[n] = img;
+}
+
+let curSlide = -1;
+let captionsOn = true;
+function showSlide(n){
+  if (n === curSlide) return;
+  curSlide = n;
+  slideEl.src = slideUrl(n);
+  slideEl.alt = 'Folie ' + n;
+  preload(n);
+  preload(n+1);
+  preload(n+2);
+  [...thBox.children].forEach((b,i)=>{
+    const on = i===n-1;
+    b.classList.toggle('on', on);
+    if (on){
+      const wr = stripWrap.getBoundingClientRect();
+      const br = b.getBoundingClientRect();
+      const target = stripWrap.scrollLeft + (br.left + br.width/2) - (wr.left + wr.width/2);
+      stripWrap.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+    }
+  });
+  updateMediaMeta();
+}
+function tick(){
+  const t = audio.currentTime || 0;
+  const cue = lastAt(DATA.cues, t);
+  showSlide(cue.slide);
+  const cap = captionAt(t);
+  if (cap){
+    whoEl.textContent = cap.speaker;
+    whoEl.className = 'who ' + cap.speaker.toLowerCase();
+    capEl.textContent = cap.text;
+  }
+  if (!seek.dragging) seek.value = t;
+  const dur = audio.duration && isFinite(audio.duration) ? audio.duration : DATA.duration;
+  timeEl.textContent = fmt(t) + ' / ' + fmt(dur);
+  const ch = lastAt(DATA.chapters, t);
+  [...chBox.children].forEach((b,i)=>b.classList.toggle('on', DATA.chapters[i]===ch));
+  updatePositionState();
+}
+function jump(t){
+  audio.currentTime = Math.max(0, Math.min(DATA.duration-0.05, t));
+  tick();
+  save();
+}
+function save(){
+  try{
+    localStorage.setItem(STORE, JSON.stringify({
+      t: audio.currentTime||0,
+      rate: audio.playbackRate||1,
+      captions: captionsOn,
+      at: Date.now()
+    }));
+  }catch(e){}
+}
+function loadStore(){
+  try{ return JSON.parse(localStorage.getItem(STORE)||'null'); }catch(e){ return null; }
+}
+function applyRate(rate){
+  if (!rate) return;
+  audio.playbackRate = rate;
+  [...document.getElementById('speeds').children].forEach(b=>b.classList.toggle('on', parseFloat(b.dataset.r)===rate));
+}
+function setCaptions(on){
+  captionsOn = !!on;
+  captionBar.classList.toggle('hidden', !captionsOn);
+  capToggle.classList.toggle('on', captionsOn);
+  capToggle.setAttribute('aria-pressed', captionsOn ? 'true' : 'false');
+  save();
+}
+
+DATA.chapters.forEach((ch)=>{
+  const b = document.createElement('button');
+  b.type='button';
+  const name = document.createElement('span');
+  name.textContent = ch.id + ' · ' + ch.title;
+  const tm = document.createElement('span');
+  tm.className = 't';
+  tm.textContent = fmt(ch.t);
+  b.appendChild(name);
+  b.appendChild(tm);
+  b.addEventListener('click', ()=>{ jump(ch.t); audio.play(); });
+  chBox.appendChild(b);
+  const m = document.createElement('i');
+  m.style.left = (ch.t / DATA.duration * 100) + '%';
+  marks.appendChild(m);
+});
+DATA.cues.forEach((cue)=>{
+  const b = document.createElement('button');
+  b.type='button';
+  b.title = cue.label;
+  const img = document.createElement('img');
+  img.alt = 'Folie ' + cue.slide;
+  img.src = thumbUrl(cue.slide);
+  img.loading = 'lazy';
+  img.width = 240;
+  img.height = 135;
+  const span = document.createElement('span');
+  span.textContent = 'Folie ' + cue.slide + ' · ' + fmt(cue.t);
+  b.appendChild(img);
+  b.appendChild(span);
+  b.addEventListener('click', ()=>{ jump(cue.t); audio.play(); });
+  thBox.appendChild(b);
+});
+
+function setupMediaSession(){
+  if (!('mediaSession' in navigator)) return;
+  const ms = navigator.mediaSession;
+  const bind = (action, fn)=>{ try{ ms.setActionHandler(action, fn); }catch(e){} };
+  bind('play', ()=> audio.play());
+  bind('pause', ()=> audio.pause());
+  bind('seekbackward', (d)=> jump((audio.currentTime||0) - (d && d.seekOffset ? d.seekOffset : 15)));
+  bind('seekforward', (d)=> jump((audio.currentTime||0) + (d && d.seekOffset ? d.seekOffset : 15)));
+  bind('seekto', (d)=>{ if (d && typeof d.seekTime==='number') jump(d.seekTime); });
+  bind('previoustrack', ()=>{
+    const t = audio.currentTime||0;
+    let prev = DATA.chapters[0];
+    for (const ch of DATA.chapters){ if (ch.t < t-1.2) prev = ch; }
+    jump(prev.t);
+  });
+  bind('nexttrack', ()=>{
+    const t = audio.currentTime||0;
+    const next = DATA.chapters.find(ch => ch.t > t+0.4);
+    if (next) jump(next.t);
+  });
+  updateMediaMeta();
+}
+function updateMediaMeta(){
+  if (!('mediaSession' in navigator)) return;
+  const cue = DATA.cues.find(c=>c.slide===curSlide) || DATA.cues[0];
+  try{
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: cue.label,
+      artist: 'Psychosoziale BV · Lernpodcast',
+      album: 'Ergo 24',
+      artwork: [
+        { src: new URL(thumbUrl(cue.slide), location.href).href, sizes: '240x135', type: 'image/jpeg' },
+        { src: new URL(slideUrl(cue.slide), location.href).href, sizes: '1280x720', type: 'image/jpeg' }
+      ]
+    });
+  }catch(e){}
+}
+function updatePositionState(){
+  if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+  const dur = audio.duration && isFinite(audio.duration) ? audio.duration : DATA.duration;
+  const pos = audio.currentTime||0;
+  try{
+    navigator.mediaSession.setPositionState({
+      duration: dur,
+      playbackRate: audio.playbackRate || 1,
+      position: Math.min(pos, dur)
+    });
+  }catch(e){}
+}
+
+showSlide(1);
+tick();
+setupMediaSession();
+
+playBtn.addEventListener('click', ()=>{
+  if (audio.paused) audio.play(); else audio.pause();
+});
+document.getElementById('back').addEventListener('click', ()=> jump((audio.currentTime||0)-15));
+document.getElementById('fwd').addEventListener('click', ()=> jump((audio.currentTime||0)+15));
+seek.addEventListener('pointerdown', ()=> seek.dragging=true);
+seek.addEventListener('pointerup', ()=> seek.dragging=false);
+seek.addEventListener('input', ()=> { jump(parseFloat(seek.value)); });
+document.getElementById('speeds').addEventListener('click', ev=>{
+  const btn = ev.target.closest('button[data-r]');
+  if (!btn) return;
+  applyRate(parseFloat(btn.dataset.r));
+  save();
+});
+capToggle.addEventListener('click', ()=> setCaptions(!captionsOn));
+audio.addEventListener('play', ()=>{
+  playBtn.textContent='❚❚';
+  playBtn.setAttribute('aria-label','Pause');
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+});
+audio.addEventListener('pause', ()=>{
+  playBtn.textContent='▶';
+  playBtn.setAttribute('aria-label','Abspielen');
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+  save();
+});
+audio.addEventListener('timeupdate', tick);
+audio.addEventListener('ended', ()=>{ playBtn.textContent='▶'; save(); });
+audio.addEventListener('loadedmetadata', tick);
+setInterval(()=>{ if (!audio.paused) save(); }, 4000);
+
+document.addEventListener('keydown', ev=>{
+  if (ev.target.matches('input,textarea,button')) return;
+  if (ev.code==='Space'){ ev.preventDefault(); playBtn.click(); }
+  if (ev.code==='ArrowLeft') jump((audio.currentTime||0)-15);
+  if (ev.code==='ArrowRight') jump((audio.currentTime||0)+15);
+});
+
+const st = loadStore();
+const startT = parseStartTime();
+if (st && typeof st.captions === 'boolean') setCaptions(st.captions);
+if (st && st.rate && st.rate!==1) applyRate(st.rate);
+
+if (startT != null){
+  jump(startT);
+} else if (st && st.t > 8 && st.t < DATA.duration-8){
+  resume.classList.add('show');
+  resumeTxt.textContent = 'Zuletzt bei '+fmt(st.t)+' aufgehört. Weiterhören?';
+  document.getElementById('resumeYes').onclick = ()=>{ resume.classList.remove('show'); if (st.rate) applyRate(st.rate); jump(st.t); audio.play(); };
+  document.getElementById('resumeNo').onclick = ()=>{ resume.classList.remove('show'); jump(0); };
+}
+
+window.__player = {
+  jump, tick,
+  get state(){ return {t: audio.currentTime||0, slide: curSlide, caption: capEl.textContent, speaker: whoEl.textContent, label: (DATA.cues.find(c=>c.slide===curSlide)||{}).label, paused: audio.paused}; },
+  cues: DATA.cues,
+  duration: DATA.duration
+};
+</script>
+</body>
+</html>
